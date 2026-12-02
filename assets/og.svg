@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <radialGradient id="bgGlow" cx="76%" cy="18%" r="62%">
+      <stop offset="0%" stop-color="#5eead4" stop-opacity=".18"/>
+      <stop offset="55%" stop-color="#7c9cff" stop-opacity=".07"/>
+      <stop offset="100%" stop-color="#060a12" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ob" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#213657"/>
+      <stop offset="55%" stop-color="#14223a"/>
+      <stop offset="100%" stop-color="#0a1220"/>
+    </linearGradient>
+    <radialGradient id="op" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#8ff5e4" stop-opacity=".28"/>
+      <stop offset="100%" stop-color="#5eead4" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="ol" cx="38%" cy="34%" r="70%">
+      <stop offset="0%" stop-color="#4b6f9e"/>
+      <stop offset="42%" stop-color="#16294a"/>
+      <stop offset="100%" stop-color="#04080f"/>
+    </radialGradient>
+    <style>
+      .t { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+      .m { font-family: ui-monospace, "SF Mono", Menlo, monospace; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="630" fill="#060a12"/>
+  <rect width="1200" height="630" fill="url(#bgGlow)"/>
+
+  <!-- brand -->
+  <g transform="translate(80,74)">
+    <circle cx="14" cy="14" r="13" fill="none" stroke="#5eead4" stroke-width="1.6" opacity=".5"/>
+    <circle cx="14" cy="14" r="4.6" fill="#5eead4"/>
+    <path d="M14 5.5V1M14 27v-4.5M5.5 14H1M27 14h-4.5" stroke="#5eead4" stroke-width="1.6" stroke-linecap="round"/>
+    <text x="40" y="21" class="t" font-size="24" font-weight="700" fill="#eaf1ff">Sky<tspan fill="#5eead4">Pick</tspan></text>
+  </g>
+
+  <!-- eyebrow -->
+  <text x="80" y="176" class="m" font-size="17" letter-spacing="4" fill="#5eead4">2026 HOLIDAY DRONE GUIDE</text>
+
+  <!-- headline -->
+  <g class="t" font-weight="700" fill="#eaf1ff">
+    <text x="78" y="272" font-size="72" letter-spacing="-2">The beginner drone</text>
+    <text x="78" y="348" font-size="72" letter-spacing="-2">that comes home</text>
+    <text x="78" y="424" font-size="72" letter-spacing="-2" fill="#5eead4">on its own.</text>
+  </g>
+
+  <!-- sub -->
+  <text x="80" y="490" class="t" font-size="25" fill="#93a3c4">DJI Mini 4 Pro · 4K · AI tracking · Return to Home</text>
+  <text x="80" y="526" class="t" font-size="25" fill="#93a3c4">Under 249 g · Honest comparison inside</text>
+
+  <!-- rule -->
+  <rect x="80" y="560" width="120" height="4" rx="2" fill="#5eead4" opacity=".7"/>
+
+  <!-- drone art -->
+  <g transform="translate(760,74) scale(0.78)">
+    <circle cx="300" cy="300" r="250" fill="url(#op)" opacity=".5"/>
+
+    <g stroke="#1a2b47" stroke-width="16" stroke-linecap="round">
+      <line x1="286" y1="286" x2="196" y2="196"/>
+      <line x1="314" y1="286" x2="404" y2="196"/>
+      <line x1="286" y1="318" x2="196" y2="404"/>
+      <line x1="314" y1="318" x2="404" y2="404"/>
+    </g>
+
+    <g>
+      <g transform="translate(186,186)">
+        <ellipse rx="92" ry="27" fill="url(#op)"/>
+        <ellipse rx="92" ry="27" fill="none" stroke="#5eead4" stroke-opacity=".26" stroke-width="1.6" transform="rotate(62)"/>
+      </g>
+      <g transform="translate(414,186)">
+        <ellipse rx="92" ry="27" fill="url(#op)"/>
+        <ellipse rx="92" ry="27" fill="none" stroke="#5eead4" stroke-opacity=".26" stroke-width="1.6" transform="rotate(-62)"/>
+      </g>
+      <g transform="translate(186,414)">
+        <ellipse rx="92" ry="27" fill="url(#op)"/>
+        <ellipse rx="92" ry="27" fill="none" stroke="#5eead4" stroke-opacity=".26" stroke-width="1.6" transform="rotate(-62)"/>
+      </g>
+      <g transform="translate(414,414)">
+        <ellipse rx="92" ry="27" fill="url(#op)"/>
+        <ellipse rx="92" ry="27" fill="none" stroke="#5eead4" stroke-opacity=".26" stroke-width="1.6" transform="rotate(62)"/>
+      </g>
+    </g>
+
+    <g fill="#0f1c31" stroke="#3b577f" stroke-opacity=".6" stroke-width="1.6">
+      <circle cx="186" cy="186" r="24"/>
+      <circle cx="414" cy="186" r="24"/>
+      <circle cx="186" cy="414" r="24"/>
+      <circle cx="414" cy="414" r="24"/>
+    </g>
+
+    <rect x="230" y="248" width="140" height="104" rx="30" fill="url(#ob)" stroke="#4d7099" stroke-opacity=".55" stroke-width="1.6"/>
+    <rect x="244" y="260" width="112" height="80" rx="24" fill="#1b2c47" stroke="#6f96c4" stroke-opacity=".35"/>
+    <rect x="268" y="276" width="64" height="30" rx="10" fill="#0c1728"/>
+    <circle cx="262" cy="336" r="4" fill="#5eead4"/>
+    <circle cx="338" cy="336" r="4" fill="#ff8f6b"/>
+    <circle cx="300" cy="382" r="31" fill="#0c1626" stroke="#5c82ad" stroke-opacity=".6" stroke-width="1.6"/>
+    <circle cx="300" cy="382" r="22" fill="url(#ol)"/>
+    <circle cx="292" cy="374" r="6" fill="#bfe9ff" opacity=".55"/>
+  </g>
+</svg>

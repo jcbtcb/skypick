@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-label="Top-down illustration of a camera drone">
+  <defs>
+    <radialGradient id="halo" cx="50%" cy="46%" r="52%">
+      <stop offset="0%" stop-color="#5eead4" stop-opacity=".20"/>
+      <stop offset="55%" stop-color="#7c9cff" stop-opacity=".08"/>
+      <stop offset="100%" stop-color="#7c9cff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="body" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#213657"/>
+      <stop offset="52%" stop-color="#14223a"/>
+      <stop offset="100%" stop-color="#0a1220"/>
+    </linearGradient>
+    <linearGradient id="plate" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2b446b"/>
+      <stop offset="100%" stop-color="#16263f"/>
+    </linearGradient>
+    <linearGradient id="arm" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1a2b47"/>
+      <stop offset="100%" stop-color="#0c1524"/>
+    </linearGradient>
+    <radialGradient id="motor" cx="38%" cy="34%" r="72%">
+      <stop offset="0%" stop-color="#38547f"/>
+      <stop offset="60%" stop-color="#16253d"/>
+      <stop offset="100%" stop-color="#0a1220"/>
+    </radialGradient>
+    <radialGradient id="prop" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#8ff5e4" stop-opacity=".30"/>
+      <stop offset="55%" stop-color="#5eead4" stop-opacity=".13"/>
+      <stop offset="100%" stop-color="#5eead4" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="lens" cx="38%" cy="34%" r="70%">
+      <stop offset="0%" stop-color="#4b6f9e"/>
+      <stop offset="38%" stop-color="#16294a"/>
+      <stop offset="72%" stop-color="#081222"/>
+      <stop offset="100%" stop-color="#02060d"/>
+    </radialGradient>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="10"/>
+    </filter>
+    <style>
+      .prop { transform-box: fill-box; transform-origin: center; animation: spin 2.4s linear infinite; }
+      .prop.b { animation-duration: 2.9s; animation-direction: reverse; }
+      @keyframes spin { to { transform: rotate(360deg); } }
+      @media (prefers-reduced-motion: reduce) { .prop { animation: none; } }
+    </style>
+  </defs>
+
+  <!-- ambient light -->
+  <circle cx="300" cy="288" r="236" fill="url(#halo)"/>
+
+  <!-- ground shadow -->
+  <ellipse cx="300" cy="492" rx="150" ry="24" fill="#000" opacity=".5" filter="url(#soft)"/>
+
+  <!-- arms -->
+  <g stroke="url(#arm)" stroke-width="16" stroke-linecap="round">
+    <line x1="286" y1="286" x2="196" y2="196"/>
+    <line x1="314" y1="286" x2="404" y2="196"/>
+    <line x1="286" y1="318" x2="196" y2="404"/>
+    <line x1="314" y1="318" x2="404" y2="404"/>
+  </g>
+
+  <!-- propeller discs -->
+  <g>
+    <!-- top-left -->
+    <g transform="translate(186,186)">
+      <g class="prop">
+        <ellipse rx="88" ry="25" fill="url(#prop)"/>
+        <ellipse rx="88" ry="25" fill="none" stroke="#5eead4" stroke-opacity=".20" stroke-width="1.4" transform="rotate(62)"/>
+        <ellipse rx="88" ry="25" fill="none" stroke="#cfe0f7" stroke-opacity=".10" stroke-width="1" transform="rotate(-28)"/>
+      </g>
+    </g>
+    <!-- top-right -->
+    <g transform="translate(414,186)">
+      <g class="prop b">
+        <ellipse rx="88" ry="25" fill="url(#prop)"/>
+        <ellipse rx="88" ry="25" fill="none" stroke="#5eead4" stroke-opacity=".20" stroke-width="1.4" transform="rotate(-62)"/>
+        <ellipse rx="88" ry="25" fill="none" stroke="#cfe0f7" stroke-opacity=".10" stroke-width="1" transform="rotate(28)"/>
+      </g>
+    </g>
+    <!-- bottom-left -->
+    <g transform="translate(186,414)">
+      <g class="prop b">
+        <ellipse rx="88" ry="25" fill="url(#prop)"/>
+        <ellipse rx="88" ry="25" fill="none" stroke="#5eead4" stroke-opacity=".20" stroke-width="1.4" transform="rotate(-62)"/>
+        <ellipse rx="88" ry="25" fill="none" stroke="#cfe0f7" stroke-opacity=".10" stroke-width="1" transform="rotate(28)"/>
+      </g>
+    </g>
+    <!-- bottom-right -->
+    <g transform="translate(414,414)">
+      <g class="prop">
+        <ellipse rx="88" ry="25" fill="url(#prop)"/>
+        <ellipse rx="88" ry="25" fill="none" stroke="#5eead4" stroke-opacity=".20" stroke-width="1.4" transform="rotate(62)"/>
+        <ellipse rx="88" ry="25" fill="none" stroke="#cfe0f7" stroke-opacity=".10" stroke-width="1" transform="rotate(-28)"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- motors -->
+  <g fill="url(#motor)" stroke="#3b577f" stroke-opacity=".55" stroke-width="1.5">
+    <circle cx="186" cy="186" r="25"/>
+    <circle cx="414" cy="186" r="25"/>
+    <circle cx="186" cy="414" r="25"/>
+    <circle cx="414" cy="414" r="25"/>
+  </g>
+  <g fill="#0a1220" opacity=".9">
+    <circle cx="186" cy="186" r="8"/>
+    <circle cx="414" cy="186" r="8"/>
+    <circle cx="186" cy="414" r="8"/>
+    <circle cx="414" cy="414" r="8"/>
+  </g>
+
+  <!-- body -->
+  <rect x="230" y="248" width="140" height="104" rx="30" fill="url(#body)" stroke="#4d7099" stroke-opacity=".5" stroke-width="1.6"/>
+  <rect x="244" y="260" width="112" height="80" rx="24" fill="url(#plate)" stroke="#6f96c4" stroke-opacity=".35" stroke-width="1.2"/>
+  <rect x="268" y="276" width="64" height="30" rx="10" fill="#0c1728" stroke="#4d7099" stroke-opacity=".5"/>
+  <line x1="276" y1="291" x2="324" y2="291" stroke="#5eead4" stroke-opacity=".45" stroke-width="1.6" stroke-linecap="round"/>
+
+  <!-- status LEDs -->
+  <circle cx="262" cy="336" r="4" fill="#5eead4"/>
+  <circle cx="262" cy="336" r="8" fill="#5eead4" opacity=".18"/>
+  <circle cx="338" cy="336" r="4" fill="#ff8f6b"/>
+  <circle cx="338" cy="336" r="8" fill="#ff8f6b" opacity=".16"/>
+
+  <!-- gimbal + camera -->
+  <rect x="288" y="346" width="24" height="20" rx="7" fill="#0d1929" stroke="#4d7099" stroke-opacity=".5"/>
+  <circle cx="300" cy="382" r="30" fill="#0c1626" stroke="#5c82ad" stroke-opacity=".55" stroke-width="1.6"/>
+  <circle cx="300" cy="382" r="22" fill="url(#lens)" stroke="#7c9cff" stroke-opacity=".35" stroke-width="1.2"/>
+  <circle cx="292" cy="374" r="6" fill="#bfe9ff" opacity=".55"/>
+  <circle cx="300" cy="382" r="8" fill="#5eead4" opacity=".12"/>
+
+  <!-- front marker -->
+  <path d="M300 442 l-7 10 h14 z" fill="#5eead4" opacity=".55"/>
+</svg>
