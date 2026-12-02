@@ -139,6 +139,8 @@ Rules for the videos:
 ```
 drone-site/
 ├── index.html          the page
+├── about.html          who runs it, how it's funded, how picks were made
+├── privacy.html        privacy policy (no tracking, no accounts)
 ├── 404.html            not-found page
 ├── css/styles.css      all styling
 ├── js/config.js        ← your affiliate links + disclosure switch
