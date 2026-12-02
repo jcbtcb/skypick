@@ -3,6 +3,9 @@
 A single-page, zero-dependency site for the **DJI Mini 4 Pro**, with the Mini 3 and DJI Flip
 as honest alternatives. Built to be deployed free and edited without a build step.
 
+**Live now:** <https://jcbtcb.github.io/skypick/>
+**Repo:** <https://github.com/jcbtcb/skypick>
+
 **Live files:** `index.html` is the whole page. No framework, no npm install, no database.
 
 ---
