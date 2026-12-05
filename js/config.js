@@ -71,6 +71,27 @@ window.SITE_CONFIG = {
     holoFan16: {
       name: "16.5-inch 3D Hologram Fan with Desktop Stand",
       asin: "B0HDTD1YMM"
+    },
+
+    /* Drone accessories. ASINs only, so the Amazon tag is always applied.
+       Spare batteries and prop guards are deliberately NOT linked here:
+       third-party drone batteries are a safety risk, and cheap guards are
+       generic. Buy genuine DJI parts from DJI or an authorized dealer. */
+    accSD: {
+      name: "SanDisk Extreme 128 GB microSDXC",
+      asin: "B09X7BK27V"
+    },
+    accND: {
+      name: "DJI Mini 4 Pro ND Filters Set",
+      asin: "B0CGLNQFNK"
+    },
+    accPad: {
+      name: "FPVtosky reflective drone landing pad",
+      asin: "B0FQTGP8JV"
+    },
+    accCase: {
+      name: "Lykus Titan MM410 hard case",
+      asin: "B0CLRWL9SP"
     }
   }
 };

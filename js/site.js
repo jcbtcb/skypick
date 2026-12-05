@@ -9,6 +9,8 @@
   var amazonOn = amazon.enabled === true && !!amazon.tag;
   var amazonBase = "https://" + (amazon.marketplace || "www.amazon.com");
   var amazonLinksOnPage = false;
+  var manufacturerLinksOnPage = false;
+  var affiliateLinksOnPage = false;
 
   /* ---- product links ---------------------------------------------------- */
 
@@ -35,6 +37,10 @@
       var isAffiliate = isAmazon ? amazonOn : affiliate;
 
       if (isAmazon) amazonLinksOnPage = true;
+      else {
+        manufacturerLinksOnPage = true;
+        if (isAffiliate) affiliateLinksOnPage = true;
+      }
 
       el.setAttribute("href", url);
       el.setAttribute("target", "_blank");
@@ -59,8 +65,10 @@
         : "Amazon links on this page are not affiliate links.");
     }
 
-    if (affiliate && !amazonLinksOnPage) {
-      parts.push("Product links on this page are affiliate links. If you buy through them, we may earn a commission at no extra cost to you.");
+    if (affiliateLinksOnPage) {
+      parts.push("Some product links on this page are affiliate links. If you buy through them, we may earn a commission at no extra cost to you.");
+    } else if (manufacturerLinksOnPage) {
+      parts.push("Links to the manufacturer's official product pages are not affiliate links, and this site is not sponsored by DJI.");
     } else if (!amazonLinksOnPage) {
       parts.push("Product links on this page go to the manufacturer's official product pages. This site is independent and is not sponsored by DJI.");
     }
