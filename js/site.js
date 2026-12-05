@@ -5,18 +5,40 @@
   var cfg = window.SITE_CONFIG || {};
   var products = cfg.products || {};
   var affiliate = cfg.affiliate === true;
+  var amazon = cfg.amazon || {};
+  var amazonOn = amazon.enabled === true && !!amazon.tag;
+  var amazonBase = "https://" + (amazon.marketplace || "www.amazon.com");
+  var amazonLinksOnPage = false;
 
   /* ---- product links ---------------------------------------------------- */
+
+  function amazonUrl(asin) {
+    return amazonBase + "/dp/" + encodeURIComponent(asin) +
+      (amazonOn ? "?tag=" + encodeURIComponent(amazon.tag) : "");
+  }
+
+  function productUrl(product) {
+    if (!product) return "";
+    if (product.url) return product.url;
+    if (product.asin) return amazonUrl(product.asin);
+    return "";
+  }
 
   function applyLinks() {
     var nodes = document.querySelectorAll("[data-product]");
     Array.prototype.forEach.call(nodes, function (el) {
       var product = products[el.getAttribute("data-product")];
-      if (!product || !product.url) return;
+      var url = productUrl(product);
+      if (!url) return;
 
-      el.setAttribute("href", product.url);
+      var isAmazon = !!(product.asin);
+      var isAffiliate = isAmazon ? amazonOn : affiliate;
+
+      if (isAmazon) amazonLinksOnPage = true;
+
+      el.setAttribute("href", url);
       el.setAttribute("target", "_blank");
-      el.setAttribute("rel", affiliate ? "sponsored nofollow noopener" : "noopener");
+      el.setAttribute("rel", isAffiliate ? "sponsored nofollow noopener" : "noopener");
 
       if (product.name) {
         var label = (el.textContent || "Check price").replace(/\s+/g, " ").trim();
@@ -28,9 +50,22 @@
   /* ---- disclosure ------------------------------------------------------- */
 
   function applyDisclosure() {
-    var text = affiliate
-      ? "Product links on this page are affiliate links. If you buy through them, we may earn a commission at no extra cost to you."
-      : "Product links on this page go to the manufacturer's official product pages. This site is independent and is not sponsored by DJI.";
+    var parts = [];
+
+    if (amazonLinksOnPage) {
+      parts.push("As an Amazon Associate I earn from qualifying purchases.");
+      parts.push(amazonOn
+        ? "Amazon links on this page are affiliate links: if you buy through them, SkyPick may earn a commission at no extra cost to you."
+        : "Amazon links on this page are not affiliate links.");
+    }
+
+    if (affiliate && !amazonLinksOnPage) {
+      parts.push("Product links on this page are affiliate links. If you buy through them, we may earn a commission at no extra cost to you.");
+    } else if (!amazonLinksOnPage) {
+      parts.push("Product links on this page go to the manufacturer's official product pages. This site is independent and is not sponsored by DJI.");
+    }
+
+    var text = parts.join(" ");
 
     var nodes = document.querySelectorAll("[data-disclosure]");
     Array.prototype.forEach.call(nodes, function (el) {

@@ -14,8 +14,8 @@ The primary configuration, including the brand name and product links, is manage
 *   The compliance checklist items (like trademark notes and disclosure) are mostly handled.
 
 ## 🚧 What's not done yet
-*   **Amazon Affiliate Links:** The links are currently set to non-affiliate mode (`affiliate: false` in `js/config.js`). This needs to be completed before launch.
-*   **Deals Page:** The `deals.html` page is referenced but needs ongoing content maintenance and integration.
+*   **Amazon Affiliate Links:** Amazon support is wired (`amazon` block in `js/config.js`; links are built from each product's `asin` + tag). `holiday.html` has tagged Amazon picks. Remaining: Amazon Associates approval, then confirm the tag in the dashboard. The DJI manufacturer links stay non-affiliate (`affiliate: false`) until a real DJI/Impact link exists.
+*   **Deals Page:** The `deals.html` page is maintained; keep prices/stock out of it and update the linked listings only when they really change.
 
 ---
 *Do not include any passwords, emails, or keys.*

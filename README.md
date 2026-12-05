@@ -53,30 +53,37 @@ npx wrangler pages deploy ~/Documents/drone-site --project-name skypick
 
 ## 3. Add your affiliate links
 
-Everything lives in **`js/config.js`**.
+Everything lives in **`js/config.js`**. There are two independent switches:
+
+- `affiliate` — for the manufacturer links (`dji.com`). Leave `false` until those
+  URLs are real affiliate links.
+- `amazon` — for Amazon Associates. A product with an `asin` gets the link
+  `https://www.amazon.com/dp/<ASIN>?tag=<your tag>`, with `rel="sponsored nofollow"`.
+  This is separate so Amazon links can earn while `dji.com` links stay honest.
 
 ```js
-affiliate: false,   // ← flip to true once real affiliate URLs are in place
+affiliate: false,
+
+amazon: { enabled: true, tag: "yourtag-20", marketplace: "www.amazon.com" },
 
 products: {
   mini4pro: { name: "DJI Mini 4 Pro", url: "https://www.dji.com/mini-4-pro" },
-  mini3:    { name: "DJI Mini 3",     url: "https://www.dji.com/mini-3" },
-  flip:     { name: "DJI Flip",       url: "https://www.dji.com/flip" }
+  holoTree20: { name: "Holographic Christmas tree fan", asin: "B08MV7YWTD" }
 }
 ```
 
 1. Apply to **Amazon Associates** (<https://affiliate-program.amazon.com>) — the realistic
    starting point. You need 3 qualifying sales in 180 days to keep the account.
 2. Or apply to DJI's own affiliate program, if it's open in your region.
-3. Paste your links into `config.js`.
-4. Set `affiliate: true`.
+3. For Amazon products, add the `asin` (not a hand-built URL) so the tag can't be lost.
+4. For manufacturer affiliate links, paste the link into `url` and set `affiliate: true`.
 
-What changes automatically when you flip it:
-- Links open in a new tab and get `rel="sponsored nofollow"`.
-- The disclosure text switches from *"links go to the manufacturer"* to
-  *"we may earn a commission, at no extra cost to you"*.
+What changes automatically:
+- Links open in a new tab; affiliate links get `rel="sponsored nofollow"`.
+- The disclosure text includes the required Amazon Associates statement on pages
+  that have Amazon links, and stays "manufacturer links" on pages that don't.
 
-**Don't** turn it on while the links are still plain product pages — the disclosure would be false.
+**Don't** claim a commission on a link that doesn't earn one.
 
 ### Commission reality check
 Amazon's electronics rate is roughly 3%. A $300 drone pays about $9. That's normal.
