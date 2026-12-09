@@ -95,8 +95,8 @@ window.SITE_CONFIG = {
     },
 
     /* -------------------------------------------------------------------
-       DRONE ASIN INDEX — added 2026-12-09 at the site owner's request.
-       Titles were read from the Amazon listings that day. These are not
+       MORE DRONES — added 2026-12-09 at the site owner's request.
+       Product names were read from the listings that day. These are not
        picks: many are third-party bundles. Stock, seller and price change;
        the listing is the source of truth. No batteries or prop guards.
        ------------------------------------------------------------------- */
