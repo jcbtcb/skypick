@@ -5,7 +5,8 @@ SkyPick is a small, independent buying guide focused on helping beginners choose
 
 ## 🛠️ How to edit it
 The primary configuration, including the brand name and product links, is managed in `js/config.js`.
-*   **To add affiliate links:** You must apply to Amazon Associates (or other programs), paste the real affiliate URLs into `js/config.js`, and then flip the `affiliate: false` setting to `affiliate: true`.
+*   **To add an Amazon affiliate link:** copy the SiteStripe link, take **only the 10-character ASIN** out of it, and add `asin: "XXXXXXXXXX"` to that product in `js/config.js`. Do **not** paste the full URL — `js/site.js` builds `https://www.amazon.com/dp/<ASIN>?tag=skypick20-20` and adds `rel="sponsored nofollow"` automatically. Nothing else needs flipping; Amazon uses the `amazon.enabled` switch, not `affiliate`.
+*   **To add a DJI affiliate link:** replace the dji.com URL first, then flip `affiliate: false` → `true` once **every** manufacturer URL is a real affiliate link. Never claim a commission on a plain dji.com link.
 *   **General edits:** Most content is in `index.html` and `about.html`.
 
 ## ✅ What's finished
@@ -14,7 +15,7 @@ The primary configuration, including the brand name and product links, is manage
 *   The compliance checklist items (like trademark notes and disclosure) are mostly handled.
 
 ## 🚧 What's not done yet
-*   **Amazon Affiliate Links:** Amazon support is wired (`amazon` block in `js/config.js`; links are built from each product's `asin` + tag). `holiday.html` has tagged Amazon picks. Remaining: Amazon Associates approval, then confirm the tag in the dashboard. The DJI manufacturer links stay non-affiliate (`affiliate: false`) until a real DJI/Impact link exists.
+*   **Amazon Affiliate Links:** Amazon support is wired (`amazon` block in `js/config.js`; links are built from each product's `asin` + tag). `holiday.html` has tagged Amazon picks. Amazon Associates was accepted 2026-12-05 and the tracking ID `skypick20-20` is confirmed via SiteStripe. Remaining: add ASINs for any new products you want to link. The DJI manufacturer links stay non-affiliate (`affiliate: false`) until a real DJI/Impact link exists. Never link third-party drone batteries or generic prop guards.
 *   **Deals Page:** The `deals.html` page is maintained; keep prices/stock out of it and update the linked listings only when they really change.
 
 ---
